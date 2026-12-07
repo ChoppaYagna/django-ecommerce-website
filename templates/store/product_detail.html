@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<p class="muted">{{ product.category.name }}</p>
+<h1>{{ product.name }}</h1>
+<p>{{ product.description }}</p>
+<p><strong>₹{{ product.price }}</strong> · Stock: {{ product.stock }}</p>
+{% if user.is_authenticated %}
+  <form method="post" action="{% url 'add-to-cart' product.slug %}">
+    {% csrf_token %}<button type="submit" {% if not product.in_stock %}disabled{% endif %}>Add to cart</button>
+  </form>
+{% else %}
+  <p><a href="{% url 'login' %}">Log in</a> to add this product to your cart.</p>
+{% endif %}
+{% endblock %}
